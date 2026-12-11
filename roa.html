@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineScope | Movie Discovery</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b0f19;
+            color: #f5f7fb;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #111827;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #263449;
+        }
+
+        .logo {
+            color: #48a6ff;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        nav a {
+            color: #d7e2f0;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #48a6ff;
+        }
+
+        .hero {
+            padding: 65px 7% 55px;
+            background: linear-gradient(120deg, #111c31, #102b4c, #0b0f19);
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: #48a6ff;
+        }
+
+        .hero p {
+            color: #bdc9d8;
+            max-width: 620px;
+        }
+
+        .controls {
+            padding: 28px 7% 10px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .controls input,
+        .controls select {
+            padding: 13px 15px;
+            border: 1px solid #30435d;
+            border-radius: 7px;
+            background: #151f2e;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .controls input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .controls input:focus,
+        .controls select:focus {
+            border-color: #48a6ff;
+        }
+
+        main {
+            padding: 15px 7% 60px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin: 18px 0 22px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading h2 {
+            font-size: 25px;
+        }
+
+        #movieCount {
+            color: #8ebfff;
+            font-size: 14px;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 22px;
+        }
+
+        .movie-card {
+            background: #151f2e;
+            border: 1px solid #26364c;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+            border-color: #48a6ff;
+        }
+
+        .poster {
+            height: 250px;
+            display: flex;
+            align-items: end;
+            padding: 16px;
+            background: linear-gradient(145deg, #18395d, #101827 75%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .poster::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(72, 166, 255, 0.16);
+            top: -45px;
+            right: -45px;
+        }
+
+        .poster::after {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            bottom: -55px;
+            left: -30px;
+        }
+
+        .poster-label {
+            position: relative;
+            z-index: 1;
+            color: #dceeff;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .movie-info {
+            padding: 15px;
+        }
+
+        .movie-info h3 {
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .movie-meta {
+            color: #9eafc4;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .movie-genre {
+            display: inline-block;
+            color: #9bcaff;
+            background: #1b3552;
+            border-radius: 20px;
+            padding: 4px 9px;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .movie-info a {
+            display: inline-block;
+            color: #48a6ff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .movie-info a:hover {
+            text-decoration: underline;
+        }
+
+        #noResults {
+            display: none;
+            text-align: center;
+            color: #aebbd0;
+            padding: 35px 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #8999ad;
+            background: #111827;
+            border-top: 1px solid #263449;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            nav a {
+                margin-left: 0;
+                margin-right: 14px;
+            }
+
+            .hero,
+            .controls,
+            main {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .poster {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">Cine<span>Scope</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#movies">Movies</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Discover Your Next <span>Favorite Movie.</span></h1>
+        <p>Explore popular films, browse different genres, and find information about the movies you want to watch.</p>
+    </section>
+
+    <section class="controls" aria-label="Movie search and filters">
+        <input type="text" id="searchInput" placeholder="Search for a movie..." aria-label="Search movies">
+
+        <select id="genreFilter" aria-label="Filter by genre">
+            <option value="All">All Genres</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+            <option value="Action">Action</option>
+            <option value="Drama">Drama</option>
+            <option value="Thriller">Thriller</option>
+            <option value="Adventure">Adventure</option>
+        </select>
+    </section>
+
+    <main id="movies">
+        <div class="section-heading">
+            <h2>Featured Movies</h2>
+            <span id="movieCount">8 Movies</span>
+        </div>
+
+        <div class="movie-grid" id="movieGrid">
+            <div class="movie-card" data-genre="Sci-Fi">
+                <div class="poster"><span class="poster-label">Beyond the stars</span></div>
+                <div class="movie-info">
+                    <h3>Interstellar</h3>
+                    <p class="movie-meta">2014 • Sci-Fi / Drama</p>
+                    <span class="movie-genre">Sci-Fi</span><br>
+                    <a href="https://www.imdb.com/title/tt0816692/" target="_blank" rel="noopener">View movie details ↗</a>
+                </div>
+            </div>
+
+            <div class="movie-card" data-genre="Action">
+                <div class="poster"><span class="poster-label">The final battle</span></div>
+                <div class="movie-info">
+                    <h3>Avengers: Endgame</h3>
+                    <p class="movie-meta">2019 • Action / Adventure</p>
+                    <span class="movie-genre">Action</span><br>
+                    <a href="https://www.imdb.com/title/tt4154796/" target="_blank" rel="noopener">View movie details ↗</a>
+                </div>
+            </div>
+
+            <div class="movie-card" data-genre="Thriller">
+                <div class="poster"><span class="poster-label">Enter the dream</span></div>
+                <div class="movie-info">
+                    <h3>Inception</h3>
+                    <p class="movie-meta">2010 • Sci-Fi / Thriller</p>
+                    <span class="movie-genre">Thriller</span><br>
+                    <a href="https://www.imdb.com/title/tt1375666/" target="_blank" rel="noopener">View movie details ↗</a>
+                </div>
+            </div>
+
+            <div class="movie-card" data-genre="Sci-Fi">
+                <div class="poster"><span class="poster-label">The desert planet</span></div>
+                <div class="movie-info">
+                    <h3>Dune: Part Two</h3>
+                    <p class="movie-meta">2024 • Sci-Fi / Adventure</p>
+                    <span class="movie-genre">Sci-Fi</span><br>
+                    <a href="https://www.imdb.com/title/tt15239678/" target="_blank" rel="noopener">View movie details ↗</a>
+                </div>
+            </div>
+
+            <div class="movie-card" data-genre="Action">
+                <div class="poster"><span class="poster-label">A hero returns</span></div>
+                <div class="movie-info">
+                    <h3>Spider-Man: No Way Home</h3>
+                    <p class="movie-meta">2021 • Action / Adventure</p>
+                    <span class="movie-genre">Action</span><br>
+                    <a href="https://www.imdb.com/title/tt10872600/" target="_blank" rel="noopener">View movie details ↗</a>
+                </div>
+            </div>
+
+            <div class="movie-card" data-genre="Drama">
+                <div class="poster"><span class="poster-label">Hope is everything</span></div>
+                <div class="movie-info">
+                    <h3>The Shawshank Redemption</h3>
+                    <p class="movie-meta">1994 • Drama</p>
+                    <span class="movie-genre">Drama</span><br>
+                    <a href="https://www.imdb.com/title/tt0111161/" target="_blank" rel="noopener">View movie details ↗</a>
+                </div>
+            </div>
+
+            <div class="movie-card" data-genre="Adventure">
+                <div class="poster"><span class="poster-label">Return to Pandora</span></div>
+                <div class="movie-info">
+                    <h3>Avatar: The Way of Water</h3>
+                    <p class="movie-meta">2022 • Sci-Fi / Adventure</p>
+                    <span class="movie-genre">Adventure</span><br>
+                    <a href="https://www.imdb.com/title/tt1630029/" target="_blank" rel="noopener">View movie details ↗</a>
+                </div>
+            </div>
+
+            <div class="movie-card" data-genre="Action">
+                <div class="poster"><span class="poster-label">The dark knight</span></div>
+                <div class="movie-info">
+                    <h3>The Dark Knight</h3>
+                    <p class="movie-meta">2008 • Action / Drama</p>
+                    <span class="movie-genre">Action</span><br>
+                    <a href="https://www.imdb.com/title/tt0468569/" target="_blank" rel="noopener">View movie details ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <p id="noResults">No movies found. Try another title or genre.</p>
+    </main>
+
+    <footer>
+        <p>© 2026 CineScope. A student movie discovery project.</p>
+    </footer>
+
+    <script>
+        var searchInput = document.getElementById("searchInput");
+        var genreFilter = document.getElementById("genreFilter");
+        var movieCards = document.getElementsByClassName("movie-card");
+        var movieCount = document.getElementById("movieCount");
+        var noResults = document.getElementById("noResults");
+
+        function searchMovies() {
+            var searchText = searchInput.value.toLowerCase();
+            var selectedGenre = genreFilter.value;
+            var count = 0;
+
+            for (var i = 0; i < movieCards.length; i++) {
+                var title = movieCards[i].getElementsByTagName("h3")[0].innerHTML.toLowerCase();
+                var genre = movieCards[i].getAttribute("data-genre");
+
+                if (title.includes(searchText) &&
+                    (selectedGenre == "All" || genre == selectedGenre)) {
+                    movieCards[i].style.display = "block";
+                    count++;
+                } else {
+                    movieCards[i].style.display = "none";
+                }
+            }
+
+            movieCount.innerHTML = count + (count == 1 ? " Movie" : " Movies");
+
+            if (count == 0) {
+                noResults.style.display = "block";
+            } else {
+                noResults.style.display = "none";
+            }
+        }
+
+        searchInput.addEventListener("input", searchMovies);
+        genreFilter.addEventListener("change", searchMovies);
+        movieCount.innerHTML = movieCards.length + " Movies";
+    </script>
+</body>
+</html>
